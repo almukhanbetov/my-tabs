@@ -1,0 +1,4 @@
+npx expo install @react-navigation/drawer
+npx expo install react-native-gesture-handler
+npx expo install react-native-reanimated
+npx expo install react-native-screens react-native-safe-area-context

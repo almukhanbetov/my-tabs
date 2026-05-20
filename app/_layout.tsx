@@ -1,24 +1,28 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Drawer } from "expo-router/drawer";
+import { StyleSheet } from "react-native";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Drawer
+      screenOptions={{
+        headerStyle: { backgroundColor: "#020617" },
+        headerTintColor: "#22c55e",
+        drawerStyle: {          
+          backgroundColor: "#020617",
+        },
+        drawerLabelStyle: {
+          color: "#fff",
+        },
+      }}
+    >
+      <Drawer.Screen
+        name="index"
+        options={{ title: "Главная" }}
+      />
+      <Drawer.Screen
+        name="profile"
+        options={{ title: "Профиль" }}
+      />
+    </Drawer>
   );
 }
